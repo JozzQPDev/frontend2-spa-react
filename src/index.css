@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pearl: #faf8f7;
+  --color-line: #efeae8;
+  --color-accent: #d8a79e;
+  --color-accent-dark: #c99389;
+  --color-blush: #f5e6e3;
+  --color-gold: #c5a059;
+  --color-ink: #2d2a29;
+  --color-muted: #7a7270;
+
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-pearl font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-ink;
+  }
+
+  ::selection {
+    background: #f5e6e3;
+    color: #2d2a29;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent/60 ring-offset-2 ring-offset-pearl;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  .spa-card {
+    @apply rounded-2xl border border-line bg-white shadow-[0_2px_14px_rgba(45,42,41,0.03)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-blush disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted transition-colors duration-200 hover:border-accent hover:bg-blush hover:text-ink disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-blush disabled:bg-pearl disabled:text-muted;
+  }
+
+  .label-field {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.09em] text-muted;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+
+  .table-shell {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .th-cell {
+    @apply whitespace-nowrap border-b border-line px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.09em] text-muted;
+  }
+
+  .td-cell {
+    @apply border-b border-line/70 px-5 py-3.5 align-middle text-ink;
+  }
+}
